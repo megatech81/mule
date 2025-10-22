@@ -13,7 +13,7 @@ http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/sc
 			</scheduling-strategy>
 		</scheduler>
 		<logger level="INFO" doc:name="Logger" doc:id="1feb671f-8427-4ec3-8f35-295fec1d8fc3" message="${kafkaConfig.username}"/>
-		<logger level="INFO" doc:name="Logger" doc:id="169fd2a2-0e2e-4e87-a50c-475be9b10e9d" message="#[Mule::Crypto::decrypt(p('kafka.password'), 'AES', p('secure.key'))]"/>
+		<logger level="INFO" doc:name="Logger" doc:id="4446f275-d0ce-47b0-8d50-d87b45c6f9df" message="${secure::kafka.password}"/>
 		<!-- [STUDIO:"Logger"]<logger level="INFO" doc:name="Logger" doc:id="aaeb7c9e-1ab4-475f-adb7-132dae31bbd5" message="${secure::serviceNowEvent.password}"/> [STUDIO] -->
 	</flow>
 </mule>
