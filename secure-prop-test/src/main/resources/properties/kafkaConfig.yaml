@@ -1,0 +1,38 @@
+kafkaConfig:
+   bootstrap: "http://bip-kafka.dev.bip.va.gov:443"
+   groupdID: "EMPWR_RCVBL_DEV_MULESOFT_EMPWR_DEV"
+   consumerTopic: "CDC_CORPDB_DEVL_CORPPROD_RCVBL"
+   username: "kafka-empwr-mulesoft-dev"
+   producerTopic: "EMPWR_RCVBL_DEV_EMPWR_RECEIVABLES"
+   keystorePass: "empwrva"
+   truststorePass: "empwrva"
+   schemaURI: "https://bip-schemaregistry.dev.bip.va.gov:443"
+   pgmTypeVal: "all"
+   limit: "25"
+   reconnectFrequency: "3000"
+   reconnectAttempts: "3"
+   listenerPollTimeOutSeconds: "5"
+   
+dbretry:
+  kafka_api_retryAttempts: "3"
+  kafka_api_millisBetweenRetries: "3000"
+  
+kafkaScheduler:
+  time: "0 0 6 * * ?" 
+  
+serviceNowEvent:
+  host: "vasubprod5.servicenowservices.com"
+  port: "443"
+  username: "integration.empwr"
+  createPath: "/api/now/table/em_event"
+  
+  
+smtp:
+  from: "noreply@va.gov"
+  to: "eMPWR-SystemsTeam@va.gov"
+  connectionTimeoutInMinutes: "1"
+  host: 'smtp.va.gov'
+  port: '25'
+
+env:
+  name: "dev"    

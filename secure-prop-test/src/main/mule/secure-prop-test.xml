@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd">
+	<configuration-properties doc:name="Configuration properties" doc:id="7869826a-f295-4316-b4c5-08aa9e15cf83" file="properties\kafkaConfig.yaml" />
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="79663c3c-147a-4532-9d47-dd006748d1d0" file="properties\env-secure.properties" key="${runtime.property}"/>
+	<flow name="secure-prop-testFlow" doc:id="ab6ca4fa-b1f9-4d48-849b-a90f9a93dd75" >
+		<scheduler doc:name="Scheduler" doc:id="ee189442-b7c5-4a3c-9305-c915f923a699" >
+			<scheduling-strategy >
+				<fixed-frequency />
+			</scheduling-strategy>
+		</scheduler>
+		<logger level="INFO" doc:name="Logger" doc:id="1feb671f-8427-4ec3-8f35-295fec1d8fc3" message="${kafkaConfig.username}"/>
+		<logger level="INFO" doc:name="Logger" doc:id="169fd2a2-0e2e-4e87-a50c-475be9b10e9d" message="#[Mule::Crypto::decrypt(p('kafka.password'), 'AES', p('secure.key'))]"/>
+		<!-- [STUDIO:"Logger"]<logger level="INFO" doc:name="Logger" doc:id="aaeb7c9e-1ab4-475f-adb7-132dae31bbd5" message="${secure::serviceNowEvent.password}"/> [STUDIO] -->
+	</flow>
+</mule>

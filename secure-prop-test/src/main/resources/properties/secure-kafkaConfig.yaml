@@ -1,0 +1,6 @@
+kafkaConfig:
+   pass: ${kafkaConfig.password}
+   
+serviceNowEvent:
+  password: "tKg1CU6tt42CB0REhud57h7MHIIwaLPol+QzPrXYzDJ0VFf3nWkGeZaZt8OodBZ1"
+  
